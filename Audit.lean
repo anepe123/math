@@ -1,0 +1,18 @@
+import PeelingRinds
+
+/-! Run with `lake env lean Audit.lean` after `lake build`. -/
+#print Rinds.Conjecture
+#print Rinds.Optimal
+#check Rinds.witness33_swap
+#check Rinds.reference33_count
+#check Rinds.witness33_count
+#check Rinds.gain33
+#check Rinds.gain36
+#check Rinds.not_conjecture
+#check Rinds.counterexamples
+#print axioms Rinds.witness33_swap
+#print axioms Rinds.gain33
+#print axioms Rinds.gain36
+#print axioms Rinds.not_conjecture
+#print axioms Rinds.counterexamples
+#print axioms Rinds.optimal_only_if
