@@ -1,8 +1,17 @@
 # 從兩端取牌的排列猜想 · Peeling rinds
 
-**33 對牌，交換相鄰兩張，就能多讀出 140,122,807,020 種字串。** 本專案用 Lean 4 從遊戲規則證明這個反例，並證明同一類交換對所有 $n\ge 35$ 都有效。
+**33 對牌，交換相鄰兩張，就能多讀出 140,122,807,020 種字串。** 本專案用 Lean 4 從遊戲規則證明這個反例，並判定基準排列在所有 $n\ge 8$ 的最優性。
 
-Each of $n$ symbols occurs twice. Remove a card from either end and record the symbol until the row is empty. Maximize the number of **distinct output words**. This repository gives machine-checked counterexamples to the balanced two-block pattern defined below.
+| 對數 | 基準排列 |
+|---|---|
+| 8 至 32 | 最優，忽略改名與整列反轉後唯一 |
+| 33 | 首次失效 |
+| 34 | 再次最優，忽略改名與整列反轉後唯一 |
+| 35 以上 | 一次相鄰交換即可嚴格改善 |
+
+[完整判別定理](PeelingRinds/Classification.lean) · [8 至 36 對的最大值與搜尋證明](RESULTS.md)
+
+Each of $n$ symbols occurs twice. Remove a card from either end and record the symbol until the row is empty. Maximize the number of **distinct output words**. For $n\ge8$, the balanced two-block pattern defined below is optimal exactly for $8\le n\le32$ and $n=34$. The proof is checked in Lean 4.
 
 ## 從哪個猜想出發
 
@@ -35,7 +44,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-[Audit.lean](Audit.lean) 會列印命題和公理依賴。反例與無窮族的證明只用到 Lean 標準公理 `propext`、`Classical.choice`、`Quot.sound` 或其子集。具體數值使用 `decide +kernel` 驗證。
+[Audit.lean](Audit.lean) 會列印命題和公理依賴。完整判別的證明只用到 Lean 標準公理 `propext`、`Classical.choice`、`Quot.sound` 或其子集。具體數值與有限搜尋使用 `decide +kernel` 驗證。完整建置需驗算 29 組資料，可能要幾分鐘。只看無窮族可執行 `lake build PeelingRinds.Infinite`。
 
 ## 怎麼讀證明
 
@@ -47,5 +56,7 @@ lake env lean Audit.lean
 | [Swap](PeelingRinds/Swap.lean) · [Examples](PeelingRinds/Examples.lean) | 相鄰交換如何改變邊界值。定理 `gain33`、`gain36` 和 `not_conjecture`。 |
 | [Ballot](PeelingRinds/Ballot.lean) · [Boundary](PeelingRinds/Boundary.lean) | 用帕斯卡公式及六次有限差分導出增益公式 `gain_formula`。 |
 | [Sign](PeelingRinds/Sign.lean) · [Infinite](PeelingRinds/Infinite.lean) | 整數交叉相乘證明增益恆正。定理 `counterexamples` 涵蓋 33 對與所有 35 對以上。 |
+| [Certificate](PeelingRinds/Certificate.lean) · [Finite](PeelingRinds/Finite.lean) | 兩側搜尋的正確性及 29 組經核心驗算的有限證書。 |
+| [Classification](PeelingRinds/Classification.lean) | `classification` 合併有限搜尋與無窮族，`first_failure` 給出首次失效位置。 |
 
 Lean 命名空間為 `Rinds`。獨立檢查 33 對反例只需匯入 `PeelingRinds.Examples`。

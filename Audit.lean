@@ -16,3 +16,15 @@ import PeelingRinds
 #print axioms Rinds.not_conjecture
 #print axioms Rinds.counterexamples
 #print axioms Rinds.optimal_only_if
+#check Rinds.unique33
+#check Rinds.finite_optima
+#check Rinds.first_failure
+#check Rinds.classification
+#check Rinds.maximum_scores
+#print axioms Rinds.single_bound
+#print axioms Rinds.certify
+#print axioms Rinds.finite_optima
+#print axioms Rinds.unique33
+#print axioms Rinds.reference_unique
+#print axioms Rinds.classification
+#print axioms Rinds.maximum_scores
