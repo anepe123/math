@@ -9,7 +9,7 @@
 | 34 | 再次最優，忽略改名與整列反轉後唯一 |
 | 35 以上 | 一次相鄰交換即可嚴格改善 |
 
-[完整判別定理](PeelingRinds/Classification.lean) · [8 至 36 對的最大值與搜尋證明](RESULTS.md)
+[完整判別定理](PeelingRinds/Classification.lean) · [8 至 36 對的最大值與搜尋證明](RESULTS.md) · [任意固定核心的推廣](EXTENSION.md)
 
 Each of $n$ symbols occurs twice. Remove a card from either end and record the symbol until the row is empty. Maximize the number of **distinct output words**. For $n\ge8$, the balanced two-block pattern defined below is optimal exactly for $8\le n\le32$ and $n=34$. The proof is checked in Lean 4.
 
@@ -30,7 +30,13 @@ Each of $n$ symbols occurs twice. Remove a card from either end and record the s
 | 33 | 7 和 6 | 36,892,222,255,475,650,257 | 36,892,222,395,598,457,277 | 140,122,807,020 |
 | 36 | 8 和 7 | 2,361,152,746,212,584,366,248 | 2,361,152,746,281,084,147,136 | 68,499,780,888 |
 
-從 1 開始數，33 對的第一列交換第 10、11 張。若改用第二列的交換方式，33 對也會增加 83,068,837,740 種讀法。這個統一的交換法在奇數 $n\ge33$、偶數 $n\ge36$ 都會嚴格改善基準。
+從 1 開始數，33 對的第一列交換第 10、11 張。若改用第二列的交換方式，33 對也會增加 83,068,837,740 種讀法。這個統一的交換法在奇數 $n\ge33$、偶數 $n\ge36$ 都會嚴格改善基準。[`failure_iff_swap`](PeelingRinds.lean) 證明，對所有 $n\ge8$，基準失去全域最優性，恰好等價於把左側相鄰的 8、7 換成 7、8 就能得到讀法數更多的合法牌列。
+
+## 換個核心也會失效嗎？
+
+會。固定任意成對的中央牌列，在兩端逐層加上新的一對牌，作為左區塊。右區塊可任意排列，只需號碼與左區塊互不重疊。當外加層數趨近無窮，且左右長度比趨近 1，就能預先選好兩個號碼。對所有充分大的規模，在左側交換這兩張相鄰的牌就能嚴格增加讀法數。
+
+即使中央牌列隨規模改變，只要核心對數有上限，每個充分大的規模仍有一次有利的相鄰交換。[推廣定理與證明概要](EXTENSION.md) 列出更寬鬆的長度條件，以及固定核心和可變核心的差別。
 
 ## 在本機驗證
 
@@ -44,7 +50,9 @@ lake build
 lake env lean Audit.lean
 ```
 
-[Audit.lean](Audit.lean) 會列印命題和公理依賴。完整判別的證明只用到 Lean 標準公理 `propext`、`Classical.choice`、`Quot.sound` 或其子集。具體數值與有限搜尋使用 `decide +kernel` 驗證。完整建置需驗算 29 組資料，可能要幾分鐘。只看無窮族可執行 `lake build PeelingRinds.Infinite`。
+[Audit.lean](Audit.lean) 會列印命題和公理依賴。完整判別與推廣定理只用到 Lean 標準公理 `propext`、`Classical.choice`、`Quot.sound` 或其子集。具體數值與有限搜尋使用 `decide +kernel` 驗證。完整建置需驗算 29 組資料，可能要幾分鐘。只看無窮族可執行 `lake build PeelingRinds.Infinite`。若只看核心推廣，則可執行 `lake build PeelingRinds.Asymptotic`。
+
+還可以執行 `lake env leanchecker -v PeelingRinds`。這會逐一載入各模組的依賴，用 Lean 核心重查該模組編譯後的宣告。有限搜尋會在這一步重新驗算。
 
 ## 怎麼讀證明
 
@@ -58,5 +66,7 @@ lake env lean Audit.lean
 | [Sign](PeelingRinds/Sign.lean) · [Infinite](PeelingRinds/Infinite.lean) | 整數交叉相乘證明增益恆正。定理 `counterexamples` 涵蓋 33 對與所有 35 對以上。 |
 | [Certificate](PeelingRinds/Certificate.lean) · [Finite](PeelingRinds/Finite.lean) | 兩側搜尋的正確性及 29 組經核心驗算的有限證書。 |
 | [Classification](PeelingRinds/Classification.lean) | `classification` 合併有限搜尋與無窮族，`first_failure` 給出首次失效位置。 |
+| [Layers](PeelingRinds/Layers.lean) · [Comparison](PeelingRinds/Comparison.lean) | 找出有利的交換層，並證明增益嚴格為正。 |
+| [FixedCore](PeelingRinds/FixedCore.lean) · [Asymptotic](PeelingRinds/Asymptotic.lean) | 任意固定核心的定量界、長度比極限及有界核心的推廣。 |
 
 Lean 命名空間為 `Rinds`。獨立檢查 33 對反例只需匯入 `PeelingRinds.Examples`。

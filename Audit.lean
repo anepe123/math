@@ -21,6 +21,8 @@ import PeelingRinds
 #check Rinds.first_failure
 #check Rinds.classification
 #check Rinds.maximum_scores
+#check Rinds.failure_iff_swap
+#print axioms Rinds.failure_iff_swap
 #print axioms Rinds.single_bound
 #print axioms Rinds.certify
 #print axioms Rinds.finite_optima
@@ -28,3 +30,11 @@ import PeelingRinds
 #print axioms Rinds.reference_unique
 #print axioms Rinds.classification
 #print axioms Rinds.maximum_scores
+#check Rinds.fixed_core
+#check Rinds.fixed_core_legal
+#check Rinds.asymptotic_swap
+#check Rinds.bounded_asymptotic_swap
+#print axioms Rinds.fixed_core
+#print axioms Rinds.fixed_core_legal
+#print axioms Rinds.asymptotic_swap
+#print axioms Rinds.bounded_asymptotic_swap
