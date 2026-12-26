@@ -19,7 +19,7 @@ Each of $n$ symbols occurs twice. Remove a card from either end and record the s
 
 取 $X=(1,2,0,0,1,2)$。從 $B_3=X$ 起，每次在兩端各加一張新牌 $k$，得到 $B_{k+1}=k\, B_k\, k$。令 $k=\lceil n/2\rceil$，把 $B_k$ 接上反轉且每個號碼都加 $k$ 的 $B_{n-k}$，得到基準排列。$n=10$ 時正好是 `4312001234 9876557689`。
 
-[R. K. Guy 於 1987 年記載的問題和範例，見第 964 頁](https://people.math.wisc.edu/~awmille1/res/fun-maa.pdf#page=5) 歸於 Allen J. Schwenk。這裡檢驗的是上述明確定義的延伸，命題為「對每個 $n\ge8$，基準排列都達到最大值」。未取得 [Schwenk 1985 年論文的全文](https://zbmath.org/3908439)，故不主張此延伸涵蓋原文的其他解讀，也未確認結果的首發性。歷史數據可參閱 [OEIS A005675](https://oeis.org/A005675)。
+[R. K. Guy 於 1987 年記載的問題和範例，見第 964 頁](https://people.math.wisc.edu/~awmille1/res/fun-maa.pdf#page=5) 歸於 Allen J. Schwenk。這裡檢驗的是上述明確定義的延伸，命題為「對每個 $n\ge8$，基準排列都達到最大值」。未取得 [Schwenk 1985 年論文的全文](https://zbmath.org/3908439)，故不主張此延伸涵蓋原文的其他解讀，歷史數據可參閱 [OEIS A005675](https://oeis.org/A005675)。
 
 ## 反例
 
